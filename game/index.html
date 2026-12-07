@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Survey — chart the Far Reaches</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">🚀 STARLIGHT SURVEY</div>
+    <div class="hud-stat fuel">FUEL
+      <span class="fuel-track"><span id="fuelBar"></span></span>
+      <b id="fuelNum">100</b>
+    </div>
+    <div class="hud-stat">ORE <b id="oreNum">0</b></div>
+    <div class="hud-stat">CREDITS <b id="creditsNum">0</b></div>
+    <div class="hud-stat">SCORE <b id="scoreNum">0</b></div>
+    <div class="hud-stat">CHARTED <b id="chartNum">0 / 6</b></div>
+    <div class="hud-stat">RELICS <b id="relicNum">0 / 2</b></div>
+    <div class="hud-stat">TIME <b id="timeNum">0:00</b></div>
+    <div class="hud-buttons">
+      <button id="pauseBtn" type="button" title="Pause (P)">⏸ Pause</button>
+      <button id="muteBtn" type="button" title="Sound (M)">🔊 Sound</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="mapWrap">
+      <canvas id="map" width="880" height="560" aria-label="Star map"></canvas>
+      <div id="objective" aria-live="polite"></div>
+    </section>
+
+    <aside id="side">
+      <div id="logPanel">
+        <div class="label">📡 DISCOVERY LOG</div>
+        <div id="log"></div>
+      </div>
+
+      <div id="howto">
+        <div class="label">HOW TO PLAY</div>
+        <ol>
+          <li>Fly with <b>arrow keys / WASD</b>. <b>Space</b> brakes.</li>
+          <li><b>Click a planet</b> to set an autopilot course — it flies there and docks for you.</li>
+          <li>Dock slowly to land: mine ore, refuel, and log the discovery.</li>
+          <li>Chart all <b>6 planets</b> to complete the survey. Two hide <b>relics</b> worth +100 each.</li>
+          <li>Fuel drains as you fly. Run dry and the survey ends adrift. Asteroids scrape fuel off your hull.</li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="overlayCard">
+      <h1 id="overlayTitle">🚀 STARLIGHT SURVEY</h1>
+      <p id="overlayText"></p>
+      <div id="overlayStats"></div>
+      <button id="overlayBtn" type="button">▶ Launch survey</button>
+      <p id="overlayBest"></p>
+      <p class="overlay-keys">Arrows / WASD to fly · Click a planet for autopilot · Space brake · P pause · M sound · Enter start</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

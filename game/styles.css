@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #04060f;
+  color: #e8ecf4;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+}
+#app { width: 1280px; margin: 0 auto; padding: 10px 12px 12px; }
+
+#hud {
+  display: flex; align-items: center; gap: 14px;
+  background: #0d1226; border: 1px solid #232a4a; border-radius: 10px;
+  padding: 8px 14px; margin-bottom: 10px;
+}
+.brand { font-weight: 800; letter-spacing: 1px; font-size: 17px; white-space: nowrap; }
+.hud-stat { font-size: 12px; color: #9aa3c0; letter-spacing: 0.5px; white-space: nowrap; }
+.hud-stat b { color: #fff; font-size: 16px; margin-left: 3px; }
+.hud-stat.fuel { display: flex; align-items: center; gap: 6px; }
+.fuel-track {
+  display: inline-block; width: 90px; height: 10px;
+  background: #1a2140; border-radius: 5px; overflow: hidden;
+}
+#fuelBar { display: block; height: 100%; width: 100%; background: #57d977; }
+.hud-buttons { margin-left: auto; display: flex; gap: 8px; }
+.hud-buttons button, #overlayBtn {
+  background: #1c2447; color: #fff; border: 1px solid #35407a;
+  border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer;
+}
+.hud-buttons button:hover, #overlayBtn:hover { background: #2a3468; }
+
+main { display: flex; gap: 12px; align-items: stretch; }
+#mapWrap { position: relative; flex: 0 0 880px; }
+#map {
+  display: block; width: 880px; height: 560px;
+  background: #070a18; border: 1px solid #232a4a; border-radius: 10px;
+  cursor: crosshair;
+}
+#objective {
+  position: absolute; left: 12px; bottom: 10px;
+  background: #0d1226cc; border: 1px solid #35407a; border-radius: 8px;
+  padding: 6px 12px; font-size: 13px; color: #ffd94d;
+}
+
+#side { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#logPanel, #howto {
+  background: #0d1226; border: 1px solid #232a4a; border-radius: 10px;
+  padding: 12px 14px;
+}
+#logPanel { flex: 1; }
+.label { font-size: 12px; letter-spacing: 1px; color: #9aa3c0; margin-bottom: 8px; font-weight: 700; }
+#log { font-size: 13.5px; line-height: 1.45; }
+.log-line { padding: 5px 0; border-bottom: 1px solid #1a2140; }
+.log-line:last-child { border-bottom: none; }
+.log-line.dim { color: #7a84a8; }
+.log-t { color: #57b6ff; font-weight: 700; margin-right: 4px; }
+#howto ol { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.55; color: #c6cde6; }
+#howto li { margin-bottom: 5px; }
+#howto b { color: #fff; }
+
+#overlay {
+  position: fixed; inset: 0; background: #04060fcc;
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#overlay[hidden] { display: none; }
+#overlayCard {
+  background: #0d1226; border: 1px solid #35407a; border-radius: 14px;
+  padding: 28px 34px; max-width: 560px; text-align: center;
+}
+#overlayCard h1 { margin: 0 0 10px; font-size: 28px; }
+#overlayCard p { margin: 0 0 14px; line-height: 1.55; color: #c6cde6; }
+#overlayStats { font-size: 15px; margin-bottom: 16px; }
+#overlayStats b { color: #ffd94d; }
+#overlayBtn { font-size: 16px; padding: 11px 22px; }
+#overlayBest { color: #9aa3c0; font-size: 13px; margin-top: 12px; }
+.overlay-keys { font-size: 12px; color: #7a84a8; margin-top: 14px; }
